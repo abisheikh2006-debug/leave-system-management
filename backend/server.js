@@ -1,3 +1,5 @@
+import cors from "cors";
+import express from "express";
 // ============================================================
 // server.js - Main backend entry point
 // This file starts your Express server
@@ -14,7 +16,6 @@ dotenv.config();
 const app = express();
 
 // ---- MIDDLEWARE ----
-import cors from "cors";
 
 app.use(
   cors({

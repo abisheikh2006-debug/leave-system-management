@@ -1,5 +1,6 @@
 {
   "name": "leave-management-backend",
+  "type": "module",
   "version": "1.0.0",
   "description": "Leave Management System - Backend API",
   "main": "server.js",
