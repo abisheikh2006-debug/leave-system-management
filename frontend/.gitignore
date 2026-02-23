@@ -1,0 +1,15 @@
+# Local env files - NEVER commit these!
+.env
+.env.local
+.env.*.local
+
+# Build output (regenerated on deploy)
+dist/
+node_modules/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

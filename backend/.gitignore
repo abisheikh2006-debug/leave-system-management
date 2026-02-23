@@ -1,0 +1,18 @@
+# ============================================================
+# .gitignore for Backend
+# These files will NOT be uploaded to GitHub
+# ============================================================
+
+# Never upload your secret environment file!
+.env
+
+# Node modules - too large, gets installed fresh on server
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
