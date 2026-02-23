@@ -32,7 +32,7 @@ mongoose
     process.exit(1);
   });
 
-// ---- ROUTES ---- //
+// ---- ROUTES ----
 import authRoutes from "./routes/auth.js";
 import leaveRoutes from "./routes/leaves.js";
 import userRoutes from "./routes/users.js";
