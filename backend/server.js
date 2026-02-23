@@ -1,21 +1,19 @@
-import cors from "cors";
+// ============================================================
+// server.js - Main backend entry point (ES MODULE VERSION)
+// ============================================================
+
 import express from "express";
-// ============================================================
-// server.js - Main backend entry point
-// This file starts your Express server
-// ============================================================
+import mongoose from "mongoose";
+import cors from "cors";
+import dotenv from "dotenv";
 
-const express = require("express");
-const mongoose = require("mongoose");
-const cors = require("cors");
-const dotenv = require("dotenv");
-
-// Load environment variables from .env file
+// Load environment variables
 dotenv.config();
 
 const app = express();
 
 // ---- MIDDLEWARE ----
+app.use(express.json());
 
 app.use(
   cors({
@@ -25,11 +23,7 @@ app.use(
   }),
 );
 
-// Parse incoming JSON requests
-app.use(express.json());
-
 // ---- DATABASE CONNECTION ----
-// Connect to MongoDB Atlas (free cloud database)
 mongoose
   .connect(process.env.MONGODB_URI)
   .then(() => console.log("✅ MongoDB Connected Successfully"))
@@ -38,16 +32,16 @@ mongoose
     process.exit(1);
   });
 
-// ---- ROUTES ----
-const authRoutes = require("./routes/auth");
-const leaveRoutes = require("./routes/leaves");
-const userRoutes = require("./routes/users");
+// ---- ROUTES ---- //
+import authRoutes from "./routes/auth.js";
+import leaveRoutes from "./routes/leaves.js";
+import userRoutes from "./routes/users.js";
 
 app.use("/api/auth", authRoutes);
 app.use("/api/leaves", leaveRoutes);
 app.use("/api/users", userRoutes);
 
-// Health check endpoint - Render uses this to verify your app is running
+// Health check
 app.get("/health", (req, res) => {
   res.json({ status: "OK", message: "Leave Management API is running!" });
 });
@@ -63,4 +57,4 @@ app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
 
-module.exports = app;
+export default app;
